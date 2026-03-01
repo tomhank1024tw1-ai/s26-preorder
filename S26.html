@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三星內部配額｜S26全系列快閃預購單</title>
+    <style>
+        :root {
+            --primary-color: #034EA2; /* 三星藍 */
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 15px;
+            margin: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            text-align: center;
+            margin-top: 0;
+        }
+        .notice {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border-radius: 4px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        input[type="text"], input[type="tel"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        .highlight {
+            color: #d9534f;
+            font-weight: bold;
+        }
+        .price-display {
+            font-size: 1.2rem;
+            text-align: right;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 6px;
+        }
+        button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:active {
+            background-color: #023875;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚀 S26 內部員工快閃預購</h1>
+    
+    <div class="notice">
+        <strong>⚠️ 期間限定，額滿即止！</strong><br>
+        即將轉調深圳赴任，釋出最後員工購機額度。<br>
+        <span class="highlight">🔥 專屬優惠：256G 與 512G 價格相同！</span><br>
+        韓國原廠直送，全新未拆。
+    </div>
+
+    <form id="orderForm">
+        <label for="name">買家姓名 / 暱稱：</label>
+        <input type="text" id="name" required placeholder="例如：王小明">
+
+        <label for="lineId">LINE ID：</label>
+        <input type="text" id="lineId" required placeholder="方便後續聯絡">
+
+        <label for="model">選擇型號：</label>
+        <select id="model" onchange="updateOptions()">
+            <option value="S26 Ultra">Galaxy S26 Ultra</option>
+            <option value="S26+">Galaxy S26+</option>
+            <option value="S26">Galaxy S26</option>
+        </select>
+
+        <label for="capacity">選擇容量 <span class="highlight">(強烈建議選512G，不加價！)</span>：</label>
+        <select id="capacity" onchange="updatePrice()">
+            <option value="512GB">512GB (免費升級🔥)</option>
+            <option value="256GB">256GB</option>
+            <option value="1TB" id="opt-1tb">1TB (僅限Ultra)</option>
+        </select>
+
+        <label for="color">希望顏色：</label>
+        <input type="text" id="color" required placeholder="例如：鈦灰、鈦黑 (可填備取色)">
+
+        <label for="trade">交易方式：</label>
+        <select id="trade">
+            <option value="匯款後韓國直郵">匯款後韓國直郵 (約7-14天)</option>
+            <option value="蝦皮賣場 (手續費自付)">蝦皮賣場下單 (手續費另計)</option>
+        </select>
+
+        <div class="price-display">
+            預估金額：<span id="totalPrice" class="highlight">NT$ 38,000</span>
+        </div>
+
+        <button type="button" onclick="generateOrderText()">📋 產生訂單並複製，回 LINE 貼上</button>
+    </form>
+</div>
+
+<script>
+    // 設定價格表 (可自行修改)
+    const priceList = {
+        'S26 Ultra': { '256GB': 38000, '512GB': 38000, '1TB': 49500 },
+        'S26+': { '256GB': 30000, '512GB': 30000 },
+        'S26': { '256GB': 25000, '512GB': 25000 }
+    };
+
+    function updateOptions() {
+        const model = document.getElementById('model').value;
+        const capacitySelect = document.getElementById('capacity');
+        const opt1tb = document.getElementById('opt-1tb');
+
+        // 只有 Ultra 有 1TB 選項
+        if (model !== 'S26 Ultra') {
+            if (capacitySelect.value === '1TB') capacitySelect.value = '512GB';
+            opt1tb.style.display = 'none';
+        } else {
+            opt1tb.style.display = 'block';
+        }
+        updatePrice();
+    }
+
+    function updatePrice() {
+        const model = document.getElementById('model').value;
+        const capacity = document.getElementById('capacity').value;
+        const price = priceList[model][capacity];
+        document.getElementById('totalPrice').innerText = 'NT$ ' + price.toLocaleString();
+    }
+
+    function generateOrderText() {
+        const name = document.getElementById('name').value;
+        const lineId = document.getElementById('lineId').value;
+        const model = document.getElementById('model').value;
+        const capacity = document.getElementById('capacity').value;
+        const color = document.getElementById('color').value;
+        const trade = document.getElementById('trade').value;
+        const price = document.getElementById('totalPrice').innerText;
+
+        if(!name || !lineId || !color) {
+            alert('請填寫完整資訊（姓名、LINE ID、顏色）');
+            return;
+        }
+
+        const orderText = `🛒 【S26 韓國員工價預購單】\n` +
+                          `買家：${name}\n` +
+                          `LINE ID：${lineId}\n` +
+                          `機型：${model}\n` +
+                          `容量：${capacity}\n` +
+                          `顏色：${color}\n` +
+                          `交易方式：${trade}\n` +
+                          `總金額：${price}\n\n` +
+                          `✅ 我已知悉韓版機無台灣保固、有快門聲、無台灣Samsung Pay悠遊卡。`;
+
+        // 複製到剪貼簿
+        navigator.clipboard.writeText(orderText).then(() => {
+            alert('✅ 訂單內容已複製！\n請直接回到 LINE 貼上並傳送給我。');
+        }).catch(err => {
+            alert('複製失敗，請手動複製以下內容：\n\n' + orderText);
+        });
+    }
+
+    // 初始化價格
+    updateOptions();
+</script>
+
+</body>
+</html>
